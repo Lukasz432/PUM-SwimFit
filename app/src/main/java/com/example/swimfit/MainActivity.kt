@@ -27,7 +27,6 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
@@ -119,19 +118,17 @@ fun SwimFitApp() {
                         workouts = repository.addWorkout(newWorkout)
                     }
                 )
-                3 -> PlaceholderScreen("Historia treningów (${workouts.size})")
+                3 -> HistoryScreen(
+                    workouts = workouts,
+                    onDeleteWorkout = { workoutId ->
+                        workouts = repository.deleteWorkout(workoutId)
+                    },
+                    onAddWorkout = { newWorkout ->
+                        workouts = repository.addWorkout(newWorkout)
+                    }
+                )
             }
         }
-    }
-}
-
-@Composable
-private fun PlaceholderScreen(text: String) {
-    Box(
-        modifier = Modifier.fillMaxSize(),
-        contentAlignment = Alignment.Center
-    ) {
-        Text(text)
     }
 }
 
