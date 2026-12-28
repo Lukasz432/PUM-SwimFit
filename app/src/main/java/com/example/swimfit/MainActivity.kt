@@ -1,4 +1,4 @@
-spackage com.example.swimfit
+package com.example.swimfit
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
