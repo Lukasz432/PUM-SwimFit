@@ -94,16 +94,33 @@ fun SwimFitApp() {
         Box(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(innerPadding),
-            contentAlignment = Alignment.Center
+                .padding(innerPadding)
         ) {
             when (selectedTab) {
-                0 -> Text("Ekran Start (zapisane treningi: ${workouts.size})")
-                1 -> Text("Plany treningowe (${defaultTrainingPlans.size} gotowe plany)")
-                2 -> Text("Stoper treningowy (w budowie)")
-                3 -> Text("Historia treningów (${workouts.size})")
+                0 -> StartScreen(
+                    workouts = workouts,
+                    onAddWorkout = { newWorkout ->
+                        workouts = repository.addWorkout(newWorkout)
+                    },
+                    onNavigateToTab = { tabIndex ->
+                        selectedTab = tabIndex
+                    }
+                )
+                1 -> PlaceholderScreen("Plany treningowe (${defaultTrainingPlans.size} gotowe plany)")
+                2 -> PlaceholderScreen("Stoper treningowy (w budowie)")
+                3 -> PlaceholderScreen("Historia treningów (${workouts.size})")
             }
         }
+    }
+}
+
+@Composable
+private fun PlaceholderScreen(text: String) {
+    Box(
+        modifier = Modifier.fillMaxSize(),
+        contentAlignment = Alignment.Center
+    ) {
+        Text(text)
     }
 }
 
