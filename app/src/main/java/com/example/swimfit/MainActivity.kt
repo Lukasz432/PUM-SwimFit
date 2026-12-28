@@ -114,7 +114,11 @@ fun SwimFitApp() {
                         selectedTab = 2
                     }
                 )
-                2 -> PlaceholderScreen("Stoper treningowy (w budowie)")
+                2 -> StopwatchScreen(
+                    onSaveWorkout = { newWorkout ->
+                        workouts = repository.addWorkout(newWorkout)
+                    }
+                )
                 3 -> PlaceholderScreen("Historia treningów (${workouts.size})")
             }
         }
