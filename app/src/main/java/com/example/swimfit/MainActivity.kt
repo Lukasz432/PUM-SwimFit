@@ -106,7 +106,14 @@ fun SwimFitApp() {
                         selectedTab = tabIndex
                     }
                 )
-                1 -> PlaceholderScreen("Plany treningowe (${defaultTrainingPlans.size} gotowe plany)")
+                1 -> PlansScreen(
+                    onCompletePlan = { newWorkout ->
+                        workouts = repository.addWorkout(newWorkout)
+                    },
+                    onNavigateToStopwatch = {
+                        selectedTab = 2
+                    }
+                )
                 2 -> PlaceholderScreen("Stoper treningowy (w budowie)")
                 3 -> PlaceholderScreen("Historia treningów (${workouts.size})")
             }
